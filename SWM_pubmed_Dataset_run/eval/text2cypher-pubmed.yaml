@@ -1,0 +1,137 @@
+# Held-out questions for the KGAgent (Text2Cypher) on the PubMed graph (ontology/medical.yaml),
+# scored by: SWM_CORPUS=pubmed python scripts/06_eval.py text2cypher
+#
+# Same scoring and rules as eval/text2cypher.yaml (20NG): execution accuracy against gold queries that
+# run on the live graph; answers unambiguous and under 50 rows; entity names lowercase.
+# Cluster ids refer to the run loaded into Neo4j (bge-base-en-v1.5__kmeans, 10 abstracts per cluster).
+#
+# Entity names used below (metformin, vaccination, breast cancer) are the only entities whose name
+# contains that text, so an exact match and the agent's toLower(...) CONTAINS match give the same answer.
+# associatedWith is symmetric in meaning (either direction is stored), so its gold query is undirected.
+
+corpus: pubmed
+
+questions:
+  - id: p01
+    pattern: count
+    question: How many documents are in the knowledge graph?
+    gold: >-
+      MATCH (d:Document) RETURN count(d)
+
+  - id: p02
+    pattern: count
+    question: How many diseases are in the knowledge graph?
+    gold: >-
+      MATCH (d:Disease) RETURN count(d)
+
+  - id: p03
+    pattern: count
+    question: How many treats relationships are there in the graph?
+    gold: >-
+      MATCH ()-[r:treats]->() RETURN count(r)
+
+  - id: p04
+    pattern: cluster-count
+    question: How many distinct genes are mentioned in cluster 4?
+    gold: >-
+      MATCH (:Document {cluster_id: 4})-[:mentions]->(g:Gene) RETURN count(DISTINCT g)
+
+  - id: p05
+    pattern: cluster-count
+    question: How many distinct treatments are mentioned in documents of cluster 10?
+    gold: >-
+      MATCH (:Document {cluster_id: 10})-[:mentions]->(t:Treatment) RETURN count(DISTINCT t)
+
+  - id: p06
+    pattern: cluster-count
+    question: How many documents from cluster 7 are in the graph?
+    gold: >-
+      MATCH (d:Document {cluster_id: 7}) RETURN count(d)
+
+  - id: p07
+    pattern: cluster-list
+    question: Which diseases are mentioned in cluster 3?
+    gold: >-
+      MATCH (:Document {cluster_id: 3})-[:mentions]->(x:Disease) RETURN DISTINCT x.name
+
+  - id: p08
+    pattern: cluster-list
+    question: Which treatments are mentioned in cluster 6?
+    gold: >-
+      MATCH (:Document {cluster_id: 6})-[:mentions]->(x:Treatment) RETURN DISTINCT x.name
+
+  - id: p09
+    pattern: cluster-list
+    question: Which genes are mentioned in cluster 18?
+    gold: >-
+      MATCH (:Document {cluster_id: 18})-[:mentions]->(x:Gene) RETURN DISTINCT x.name
+
+  - id: p10
+    pattern: entity-lookup
+    question: Which clusters have documents that mention metformin?
+    gold: >-
+      MATCH (d:Document)-[:mentions]->(:Treatment {name: 'metformin'}) RETURN DISTINCT d.cluster_id
+
+  - id: p11
+    pattern: entity-lookup
+    question: Which documents mention vaccination?
+    gold: >-
+      MATCH (d:Document)-[:mentions]->(e) WHERE e.name = 'vaccination' RETURN DISTINCT d.id
+
+  - id: p12
+    pattern: entity-lookup
+    question: How many documents mention breast cancer?
+    gold: >-
+      MATCH (d:Document)-[:mentions]->(e) WHERE e.name = 'breast cancer' RETURN count(DISTINCT d)
+
+  - id: p13
+    pattern: cross-cluster
+    question: Which diseases appear in both cluster 2 and cluster 16?
+    gold: >-
+      MATCH (:Document {cluster_id: 2})-[:mentions]->(x:Disease)<-[:mentions]-(:Document {cluster_id: 16})
+      RETURN DISTINCT x.name
+
+  - id: p14
+    pattern: cross-cluster
+    question: Which treatments are mentioned in more than one cluster?
+    gold: >-
+      MATCH (d:Document)-[:mentions]->(t:Treatment)
+      WITH t, count(DISTINCT d.cluster_id) AS clusters WHERE clusters > 1
+      RETURN t.name
+
+  - id: p15
+    pattern: cross-cluster
+    question: Which outcomes are mentioned in both cluster 1 and cluster 11?
+    gold: >-
+      MATCH (:Document {cluster_id: 1})-[:mentions]->(x:Outcome)<-[:mentions]-(:Document {cluster_id: 11})
+      RETURN DISTINCT x.name
+
+  - id: p16
+    pattern: relation
+    question: Which diseases does metformin treat?
+    gold: >-
+      MATCH (:Treatment {name: 'metformin'})-[:treats]->(x:Disease) RETURN x.name
+
+  - id: p17
+    pattern: relation
+    question: Which treatments target a gene, and which gene?
+    gold: >-
+      MATCH (t:Treatment)-[:targets]->(g:Gene) RETURN t.name, g.name
+
+  - id: p18
+    pattern: relation
+    question: Which genes are associated with breast cancer?
+    gold: >-
+      MATCH (g:Gene)-[:associatedWith]-(:Disease {name: 'breast cancer'}) RETURN DISTINCT g.name
+
+  - id: p19
+    pattern: relation
+    question: How many treatments affect at least one outcome?
+    gold: >-
+      MATCH (t:Treatment)-[:affects]->(:Outcome) RETURN count(DISTINCT t)
+
+  - id: p20
+    pattern: relation
+    question: Which outcomes does vaccination affect?
+    gold: >-
+      MATCH (:Treatment {name: 'vaccination'})-[:affects]->(o:Outcome) RETURN o.name

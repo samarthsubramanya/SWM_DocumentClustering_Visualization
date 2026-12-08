@@ -1,0 +1,158 @@
+{
+  "corpus": "pubmed",
+  "n_docs": 5000,
+  "per_topic": 250,
+  "seed": 42,
+  "params": {
+    "k": 20,
+    "min_cluster_size": 15
+  },
+  "encoders": {
+    "tfidf_lsa": {
+      "dim": 300,
+      "embed_s": 0.9,
+      "umap_s": 15.4
+    },
+    "all-mpnet-base-v2": {
+      "dim": 768,
+      "embed_s": 207.9,
+      "umap_s": 4.1
+    },
+    "bge-base-en-v1.5": {
+      "dim": 768,
+      "embed_s": 225.0,
+      "umap_s": 4.3
+    },
+    "Bio_ClinicalBERT": {
+      "dim": 768,
+      "embed_s": 293.2,
+      "umap_s": 4.4
+    }
+  },
+  "runs": {
+    "tfidf_lsa__hdbscan": {
+      "n_clusters": 69,
+      "noise_rate": 0.20379999999999998,
+      "nmi": 0.564401281884067,
+      "ari": 0.2375704475534092,
+      "purity": 0.6414,
+      "nmi_core": 0.666555605673853,
+      "ari_core": 0.49701177935220725,
+      "nmi_assigned": 0.6425496458506343,
+      "ari_assigned": 0.442302910748361,
+      "silhouette": 0.6476397514343262,
+      "dbcv": 0.5067621440236713
+    },
+    "tfidf_lsa__kmeans": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.6198028988462888,
+      "ari": 0.47760227428608704,
+      "purity": 0.6248,
+      "silhouette": 0.5343216061592102,
+      "dbcv": -0.16575327981276097
+    },
+    "tfidf_lsa__agglomerative": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.6131499137840514,
+      "ari": 0.45523421474359804,
+      "purity": 0.616,
+      "silhouette": 0.5213454365730286,
+      "dbcv": -0.0729965074531885
+    },
+    "all-mpnet-base-v2__hdbscan": {
+      "n_clusters": 28,
+      "noise_rate": 0.06340000000000001,
+      "nmi": 0.7519714412666838,
+      "ari": 0.5488108922234848,
+      "purity": 0.6814,
+      "nmi_core": 0.7833165089535421,
+      "ari_core": 0.5814864875854121,
+      "nmi_assigned": 0.7673469960527441,
+      "ari_assigned": 0.568058865186851,
+      "silhouette": 0.5962855815887451,
+      "dbcv": 0.644545339766003
+    },
+    "all-mpnet-base-v2__kmeans": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.7696910053347278,
+      "ari": 0.6571868382435684,
+      "purity": 0.7596,
+      "silhouette": 0.609190046787262,
+      "dbcv": 0.13884320353302781
+    },
+    "all-mpnet-base-v2__agglomerative": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.7761440509343076,
+      "ari": 0.6471450493936808,
+      "purity": 0.7412,
+      "silhouette": 0.6113712191581726,
+      "dbcv": 0.16306414226398105
+    },
+    "bge-base-en-v1.5__hdbscan": {
+      "n_clusters": 33,
+      "noise_rate": 0.12219999999999998,
+      "nmi": 0.7831021513819092,
+      "ari": 0.5420347713192678,
+      "purity": 0.738,
+      "nmi_core": 0.8541351985024183,
+      "ari_core": 0.6590304996302937,
+      "nmi_assigned": 0.8247313408341651,
+      "ari_assigned": 0.6307116616180913,
+      "silhouette": 0.7058689594268799,
+      "dbcv": 0.6284575702556247
+    },
+    "bge-base-en-v1.5__kmeans": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.8396227122358688,
+      "ari": 0.738233837129815,
+      "purity": 0.8134,
+      "silhouette": 0.6140444874763489,
+      "dbcv": 0.13987265807023602
+    },
+    "bge-base-en-v1.5__agglomerative": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.8408943188975146,
+      "ari": 0.7348329681848664,
+      "purity": 0.827,
+      "silhouette": 0.5923470258712769,
+      "dbcv": 0.2594206427031046
+    },
+    "Bio_ClinicalBERT__hdbscan": {
+      "n_clusters": 2,
+      "noise_rate": 0.012599999999999945,
+      "nmi": 0.006515869610543865,
+      "ari": 9.401912488208554e-05,
+      "purity": 0.0562,
+      "nmi_core": 0.004584700557607825,
+      "ari_core": 8.786817716211425e-05,
+      "nmi_assigned": 0.004514013574393584,
+      "ari_assigned": 7.961896563592662e-05,
+      "silhouette": -0.013685326091945171,
+      "dbcv": -0.2698529565892331
+    },
+    "Bio_ClinicalBERT__kmeans": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.14973675736978181,
+      "ari": 0.05785541716971847,
+      "purity": 0.1924,
+      "silhouette": 0.3530037999153137,
+      "dbcv": -0.587059363579252
+    },
+    "Bio_ClinicalBERT__agglomerative": {
+      "n_clusters": 20,
+      "noise_rate": 0.0,
+      "nmi": 0.144998971307458,
+      "ari": 0.050410479719949386,
+      "purity": 0.1824,
+      "silhouette": 0.31891995668411255,
+      "dbcv": -0.4176072203223566
+    }
+  }
+}

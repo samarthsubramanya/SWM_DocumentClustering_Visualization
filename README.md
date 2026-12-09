@@ -21,6 +21,8 @@ can be checked:
 - **Questions in plain English.** Agents answer questions about clusters, posts and the graph.
   Graph questions become Cypher, which is validated, repaired if needed and run read-only.
   Its accuracy is measured against hand-written gold queries.
+- **New posts as they arrive.** A new post joins the cluster its nearest posts vote for, with the
+  same evidence, or is flagged as *emerging* when no cluster fits.
 
 ## NOTE
 
@@ -33,7 +35,7 @@ The PubMed Extension of our project, required additional changes to fit and is i
 CODE/            everything that runs (see CODE/README.md for step-by-step instructions)
   pipeline/        core library: ingest, embeddings, clustering, explanations, knowledge graph, evaluation
   src/             agent harness: LangGraph router, cluster / explain / Text2Cypher agents, FastAPI
-  scripts/         pipeline stages 01_ingest … 07_human_eval
+  scripts/         pipeline stages 01_ingest … 08_stream
   ui/              Streamlit dashboard
   web/             Vue 3 + Material 3 dashboard
   ontology/        news.yaml: entity and relation types
@@ -41,7 +43,7 @@ CODE/            everything that runs (see CODE/README.md for step-by-step instr
   tests/           pytest suite
 DATA/            the 20 Newsgroups corpus (compressed archive) and its description
 EVALUATIONS/     every evaluation output, by topic, with an index of headline results
-  clustering/  phase1/  knowledge_graph/  text2cypher/  human_ratings/
+  clustering/  phase1/  knowledge_graph/  text2cypher/  human_ratings/  dynamic/
 ```
 
 ## Pipeline
@@ -54,6 +56,20 @@ EVALUATIONS/     every evaluation output, by topic, with an index of headline re
                                                                           │
               dashboards (map · cluster panel · KG view · explanation card) + agents (chat, Text2Cypher)
 ```
+
+## Screenshots
+
+**Explore**: pick a clustering run and see its scores; click a post on the map to highlight its cluster, with the cluster's label, top terms and knowledge graph on the right.
+
+![Explore view](docs/screenshots/ui_explore.png)
+
+**Explanation card**: why one post is in its cluster. The evidence (matching terms, margin over the next cluster, nearest posts, graph path) comes before the written rationale.
+
+![Explanation card](docs/screenshots/ui_card.png)
+
+**Ask**: questions in plain English, answered by the cluster, explanation or Text2Cypher agent.
+
+![Ask view](docs/screenshots/ui_ask.png)
 
 ## Headline results
 

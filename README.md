@@ -22,6 +22,11 @@ can be checked:
   Graph questions become Cypher, which is validated, repaired if needed and run read-only.
   Its accuracy is measured against hand-written gold queries.
 
+## NOTE
+
+The PubMed Extension of our project, required additional changes to fit and is in a separate branch 
+![pratik-asmi/pubmed_code](https://github.com/samarthsubramanya/SWM_DocumentClustering_Visualization/tree/pratik-asmi/pubmed_code/SWM_pubmed_Dataset_run). This is done to maintain a clean code structure and separation between the 2 during our parallel development and Submission as well. The code logic carries over.
+
 ## Repository structure
 
 ```
@@ -73,3 +78,7 @@ python scripts/01_ingest.py --archive ../DATA/20newsgroups/20news-bydate.tar.gz
 ```
 
 The rest of the pipeline, the evaluations and the dashboards are in [`CODE/README.md`](CODE/README.md).
+
+
+## Disclaimer
+Coding was done on standard IDEs and Code Editors with linting and Code Completion which generated comments and Code structures as per the lint. We, as students have manually edited , tested and run the codes of our modules, without relying on Modern Generative AI.

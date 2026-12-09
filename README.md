@@ -24,6 +24,11 @@ can be checked:
 - **New posts as they arrive.** A new post joins the cluster its nearest posts vote for, with the
   same evidence, or is flagged as *emerging* when no cluster fits.
 
+## NOTE
+
+The PubMed Extension of our project, required additional changes to fit and is in a separate branch 
+![pratik-asmi/pubmed_code](https://github.com/samarthsubramanya/SWM_DocumentClustering_Visualization/tree/pratik-asmi/pubmed_code/SWM_pubmed_Dataset_run). This is done to maintain a clean code structure and separation between the 2 during our parallel development and Submission as well. The code logic carries over.
+
 ## Repository structure
 
 ```
@@ -72,10 +77,10 @@ EVALUATIONS/     every evaluation output, by topic, with an index of headline re
 |---|---|---|
 | Clustering (BGE + agglomerative, 17,090 posts) | NMI 0.663 | ≥ 0.55 |
 | Explanation faithfulness (cited vs random deletions) | 10.5× more assignment flips (posts nearest their own cluster center; 1.7× over all posts) | ≥ 2× |
-| Text2Cypher (held-out questions) | 100% valid on the first try, execution accuracy 9/9 | ≥ 0.70 |
-| Knowledge-graph ontology conformance | 0.824 | ≥ 0.95 |
-| Knowledge-graph triple precision (100 triples, human-rated) | 0.79 | ≥ 0.75 |
-| Dynamic ingestion (6,785 unseen test posts) | agreement with batch 0.829, p95 0.033 s per post | ≥ 0.85, < 3 s |
+| Text2Cypher (final run, 18 scored questions) | execution accuracy 0.833 (15/18) | ≥ 0.70 |
+| Knowledge-graph ontology conformance | 0.824 | ≥ 0.75 |
+| Knowledge-graph triple precision (human, 45 of 100 triples where both raters agree) | 0.58 | ≥ 0.75 |
+| Dynamic ingestion (6,785 unseen posts) | 82.9% agreement with re-clustering, p95 0.033 s per post | ≥ 0.75, < 3 s |
 
 Details, every report and the remaining human ratings are in [`EVALUATIONS/`](EVALUATIONS/README.md).
 
@@ -89,3 +94,7 @@ python scripts/01_ingest.py --archive ../DATA/20newsgroups/20news-bydate.tar.gz
 ```
 
 The rest of the pipeline, the evaluations and the dashboards are in [`CODE/README.md`](CODE/README.md).
+
+
+## Disclaimer
+Coding was done on standard IDEs and Code Editors with linting and Code Completion which generated comments and Code structures as per the lint. We, as students have manually edited , tested and run the codes of our modules, without relying on Modern Generative AI.

@@ -1,0 +1,99 @@
+{
+  "rater": "samarth",
+  "sheet": "samarth/triples.csv",
+  "n": 100,
+  "correct": 79,
+  "precision": 0.79,
+  "wilson_95ci": [
+    0.7,
+    0.858
+  ],
+  "target": 0.75,
+  "llm_judge_precision": 0.61,
+  "by_relation": {
+    "produces": {
+      "correct": 12,
+      "n": 19,
+      "precision": 0.632
+    },
+    "participatesIn": {
+      "correct": 8,
+      "n": 9,
+      "precision": 0.889
+    },
+    "discusses": {
+      "correct": 16,
+      "n": 18,
+      "precision": 0.889
+    },
+    "affiliatedWith": {
+      "correct": 13,
+      "n": 17,
+      "precision": 0.765
+    },
+    "partOf": {
+      "correct": 9,
+      "n": 14,
+      "precision": 0.643
+    },
+    "worksWith": {
+      "correct": 13,
+      "n": 13,
+      "precision": 1.0
+    },
+    "locatedIn": {
+      "correct": 8,
+      "n": 10,
+      "precision": 0.8
+    }
+  },
+  "by_source_type": {
+    "Organization": {
+      "correct": 26,
+      "n": 31,
+      "precision": 0.839
+    },
+    "Person": {
+      "correct": 27,
+      "n": 36,
+      "precision": 0.75
+    },
+    "Artifact": {
+      "correct": 22,
+      "n": 27,
+      "precision": 0.815
+    },
+    "Location": {
+      "correct": 4,
+      "n": 6,
+      "precision": 0.667
+    }
+  },
+  "by_target_type": {
+    "Artifact": {
+      "correct": 34,
+      "n": 46,
+      "precision": 0.739
+    },
+    "Event": {
+      "correct": 8,
+      "n": 9,
+      "precision": 0.889
+    },
+    "Topic": {
+      "correct": 16,
+      "n": 18,
+      "precision": 0.889
+    },
+    "Organization": {
+      "correct": 13,
+      "n": 17,
+      "precision": 0.765
+    },
+    "Location": {
+      "correct": 8,
+      "n": 10,
+      "precision": 0.8
+    }
+  }
+}

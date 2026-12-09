@@ -46,7 +46,7 @@ Three rules drive every design choice here:
 
 ```
 pipeline/       core library: ingest, represent, cluster, explain, kg, evaluate, db, llm
-src/agents/     harness agents (cluster, explain, KG / Text2Cypher, ingest stub) around pipeline/
+src/agents/     harness agents (cluster, explain, KG / Text2Cypher, ingest) around pipeline/
 src/api/        FastAPI app: /api/v1/query (chat), /api/v1/explore/* (web UI data), /health
 scripts/        01_ingest -> 02_embed -> 03_cluster -> 04_explain -> 05_kg -> 06_eval -> 07_human_eval
 ontology/       news.yaml: entity and relation types for the knowledge graph

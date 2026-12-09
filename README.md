@@ -35,7 +35,7 @@ The PubMed Extension of our project, required additional changes to fit and is i
 CODE/            everything that runs (see CODE/README.md for step-by-step instructions)
   pipeline/        core library: ingest, embeddings, clustering, explanations, knowledge graph, evaluation
   src/             agent harness: LangGraph router, cluster / explain / Text2Cypher agents, FastAPI
-  scripts/         pipeline stages 01_ingest … 07_human_eval
+  scripts/         pipeline stages 01_ingest … 08_stream
   ui/              Streamlit dashboard
   web/             Vue 3 + Material 3 dashboard
   ontology/        news.yaml: entity and relation types

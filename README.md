@@ -52,6 +52,20 @@ EVALUATIONS/     every evaluation output, by topic, with an index of headline re
               dashboards (map · cluster panel · KG view · explanation card) + agents (chat, Text2Cypher)
 ```
 
+## Screenshots
+
+**Explore**: pick a clustering run and see its scores; click a post on the map to highlight its cluster, with the cluster's label, top terms and knowledge graph on the right.
+
+![Explore view](docs/screenshots/ui_explore.png)
+
+**Explanation card**: why one post is in its cluster. The evidence (matching terms, margin over the next cluster, nearest posts, graph path) comes before the written rationale.
+
+![Explanation card](docs/screenshots/ui_card.png)
+
+**Ask**: questions in plain English, answered by the cluster, explanation or Text2Cypher agent.
+
+![Ask view](docs/screenshots/ui_ask.png)
+
 ## Headline results
 
 | Component | Result | Target |
@@ -60,6 +74,7 @@ EVALUATIONS/     every evaluation output, by topic, with an index of headline re
 | Explanation faithfulness (cited vs random deletions) | 10.5× more assignment flips (posts nearest their own cluster center; 1.7× over all posts) | ≥ 2× |
 | Text2Cypher (held-out questions) | 100% valid on the first try, execution accuracy 9/9 | ≥ 0.70 |
 | Knowledge-graph ontology conformance | 0.824 | ≥ 0.95 |
+| Knowledge-graph triple precision (100 triples, human-rated) | 0.79 | ≥ 0.75 |
 | Dynamic ingestion (6,785 unseen test posts) | agreement with batch 0.829, p95 0.033 s per post | ≥ 0.85, < 3 s |
 
 Details, every report and the remaining human ratings are in [`EVALUATIONS/`](EVALUATIONS/README.md).
